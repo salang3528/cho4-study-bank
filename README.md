@@ -38,7 +38,7 @@
    - Public 선택 후 `Create repository` 클릭
 2. 프로젝트 폴더에서 아래 명령어를 실행해 푸시합니다:
    ```bash
-   git remote add origin https://github.com/<내-깃허브-아이디>/cho4-study-bank.git
+   git remote add origin https://github.com/salang3528/cho4-study-bank.git
    git branch -M main
    git push -u origin main
    ```
