@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초4 학습 탐험대 — 초등학교 4학년 전과목 AI 문제은행 (2022 개정)</title>
+  <meta name="description" content="대한민국 2022 개정 교육과정 초등학교 4학년 전과목(국어·수학·사회·과학·영어·도덕) 상·중·하 문제은행, 단계별 쉬운 풀이, AI 튜터, 보스전 게임, 학부모 대시보드 및 인쇄용 학습지" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== 상단 헤더 ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="APP.goTab('home')">
+        <div class="brand-logo">🎓</div>
+        <div>
+          <div class="brand-title">초4 학습 탐험대</div>
+          <div class="brand-sub">2022 개정 교육과정 · 전과목 AI 문제은행</div>
+        </div>
+      </div>
+
+      <div class="profile-pill">
+        <div class="avatar-circle" id="hdr-avatar">🌱</div>
+        <div>
+          <div style="font-size:13px;font-weight:800;" id="hdr-name">초4 탐험가</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;font-weight:800;color:#4F46E5;" id="hdr-level">Lv.1</span>
+            <div class="xp-mini-wrap"><div class="xp-mini-fill" id="hdr-xp-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <span class="stat-chip" title="모은 별">⭐ <span id="hdr-stars">0</span></span>
+          <span class="stat-chip" title="연속 학습일">🔥 <span id="hdr-streak">1</span>일</span>
+        </div>
+        <button class="sound-btn" id="sound-toggle" title="효과음 켜기/끄기" onclick="APP.toggleSound()">🔊</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="home" onclick="APP.goTab('home')">🏠 홈 · 탐험</button>
+      <button class="nav-tab" data-tab="curriculum" onclick="APP.goTab('curriculum')">🗺️ 초4 교육과정</button>
+      <button class="nav-tab" data-tab="quiz" onclick="APP.goTab('quiz')">📚 문제은행 풀기</button>
+      <button class="nav-tab" data-tab="boss" onclick="APP.goTab('boss')">⚔️ 보스전 챌린지</button>
+      <button class="nav-tab parent-tab" data-tab="parent" onclick="APP.goTab('parent')">👨‍👩‍👧‍👦 엄마·아빠 확인실</button>
+    </nav>
+  </header>
+
+  <!-- ===== 메인 컨텐츠 ===== -->
+  <main class="main-wrap">
+
+    <!-- 1. 홈 화면 -->
+    <section id="view-home" class="view active">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="hero-badge">🇰🇷 2022 개정 초등 4학년 전과목</span>
+          <h1 class="hero-title" id="hero-greeting">오늘도 신나는 초4 학습 탐험을 떠나볼까요?</h1>
+          <p class="hero-desc">
+            국어·수학·사회·과학·영어·도덕까지! 하·중·상 난이도 맞춤 문제와 단계별 쉬운 풀이, 그리고 <strong>별이 AI 선생님</strong>이 함께해요.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-white" onclick="APP.startAIRecommended()">🤖 AI 맞춤 5문제 시작</button>
+            <button class="btn btn-glass" onclick="APP.startInfiniteMath()">♾️ 수학 무한 연산 연습</button>
+            <button class="btn btn-glass" onclick="APP.goTab('parent')">👨‍👩‍👧‍👦 엄마·아빠 확인실</button>
+          </div>
+        </div>
+
+        <div class="card quest-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:900;font-size:16px;color:#92400E;">🎁 오늘의 3분 미션</span>
+              <span class="pill" style="background:#FEF3C7;color:#B45309;" id="quest-count">0 / 5 문제</span>
+            </div>
+            <p style="font-size:13px;color:#78350F;margin-top:6px;">
+              부담 없이 매일 딱 5문제만 풀어도 보물상자(+50 XP, ⭐5)가 열려요!
+            </p>
+            <div class="quest-bar"><div class="quest-fill" id="quest-fill" style="width:0%"></div></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-warning btn-sm" id="quest-claim-btn" onclick="APP.claimDailyQuest()" disabled>🔒 5문제 풀고 열기</button>
+            <button class="btn btn-outline btn-sm" onclick="APP.startWrongReview()">🛠️ 오답노트 (<span id="home-wrong-count">0</span>)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">📚 과목별 탐험 스테이지</h2>
+        <span style="font-size:13px;color:var(--text-muted);">원하는 과목을 눌러 하·중·상 문제를 풀어보세요</span>
+      </div>
+      <div class="subject-grid" id="home-subject-grid"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">🏆 나의 탐험 배지 & 아바타 성장</h2>
+        <span style="font-size:13px;color:var(--text-muted);" id="avatar-stage-label"></span>
+      </div>
+      <div class="card">
+        <div class="badges-row" id="home-badges-row"></div>
+      </div>
+    </section>
+
+    <!-- 2. 초4 교육과정 로드맵 -->
+    <section id="view-curriculum" class="view">
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="font-size:22px;font-weight:900;">🗺️ 대한민국 초등학교 4학년 교육과정 한눈에 보기</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">
+              2022 개정 교육과정 기준 전과목 단원 목차와 <strong>엄마·아빠 지도 포인트</strong>를 확인하고, 단원별 문제를 바로 풀어볼 수 있어요.
+            </p>
+          </div>
+          <div class="semester-switch">
+            <button class="semester-btn active" id="sem-btn-1" onclick="APP.setCurriculumSemester(1)">🌸 4학년 1학기</button>
+            <button class="semester-btn" id="sem-btn-2" onclick="APP.setCurriculumSemester(2)">🍂 4학년 2학기</button>
+          </div>
+        </div>
+      </div>
+      <div class="curriculum-grid" id="curriculum-grid"></div>
+    </section>
+
+    <!-- 3. 문제은행 풀기 -->
+    <section id="view-quiz" class="view">
+      <div class="filter-bar">
+        <select id="filter-subject" onchange="APP.applyQuizFilter()">
+          <option value="all">🌈 전과목 전체</option>
+        </select>
+        <select id="filter-semester" onchange="APP.applyQuizFilter()">
+          <option value="all">📅 1·2학기 전체</option>
+          <option value="1">🌸 1학기</option>
+          <option value="2">🍂 2학기</option>
+        </select>
+        <select id="filter-difficulty" onchange="APP.applyQuizFilter()">
+          <option value="all">🎯 상·중·하 전체</option>
+          <option value="easy">🌱 하 (개념 다지기)</option>
+          <option value="medium">🔥 중 (유형 익히기)</option>
+          <option value="hard">🚀 상 (심화 도전)</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="APP.applyQuizFilter(true)">🔀 새 문제 세트 섞기</button>
+        <button class="btn btn-secondary btn-sm" onclick="APP.startAIRecommended()">🤖 AI 맞춤 추천</button>
+        <button class="btn btn-outline btn-sm" onclick="APP.startInfiniteMath()">♾️ 수학 무한생성</button>
+      </div>
+
+      <div id="quiz-mode-banner" style="display:none;max-width:780px;margin:0 auto 14px;padding:10px 16px;border-radius:14px;background:#EEF2FF;color:#3730A3;font-size:13.5px;font-weight:700;"></div>
+
+      <div class="quiz-shell card" id="quiz-card"></div>
+    </section>
+
+    <!-- 4. 보스전 챌린지 -->
+    <section id="view-boss" class="view">
+      <div id="boss-select-view">
+        <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,#1E1B4B,#312E81);color:#fff;">
+          <h2 style="font-size:24px;font-weight:900;">⚔️ 단원 보스전 챌린지</h2>
+          <p style="font-size:14px;opacity:0.9;margin-top:6px;">
+            문제 5개를 풀어서 과목별 보스 몬스터의 체력(HP)을 0으로 만들어요! 승리하면 <strong>+60 XP, ⭐5, 보스전 배지</strong>를 얻어요!
+          </p>
+        </div>
+        <div class="subject-grid" id="boss-subject-grid"></div>
+      </div>
+
+      <div id="boss-battle-view" style="display:none;" class="quiz-shell">
+        <div class="boss-arena">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div class="boss-avatar" id="boss-emoji">🐉</div>
+            <div>
+              <div style="font-size:12px;opacity:0.8;font-weight:700;">BOSS MONSTER</div>
+              <div style="font-size:22px;font-weight:900;" id="boss-name">각도 드래곤</div>
+              <div class="hp-bar-wrap"><div class="hp-bar-fill" id="boss-hp-bar" style="width:100%"></div></div>
+              <div style="font-size:12px;margin-top:4px;" id="boss-hp-text">HP 100 / 100</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;opacity:0.8;">내 체력</div>
+            <div style="font-size:24px;" id="player-hearts">❤️❤️❤️</div>
+            <button class="btn btn-glass btn-sm" style="margin-top:6px;" onclick="APP.exitBoss()">🚪 도망가기</button>
+          </div>
+        </div>
+        <div class="card" id="boss-quiz-card"></div>
+      </div>
+    </section>
+
+    <!-- 5. 엄마·아빠 확인실 (학부모 모드) -->
+    <section id="view-parent" class="view">
+      <div class="parent-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="hero-badge">👨‍👩‍👧‍👦 학부모 전용 코칭 & 체험 센터</span>
+            <h2 style="font-size:24px;font-weight:900;">엄마·아빠 학습 확인실</h2>
+            <p style="font-size:14px;opacity:0.92;margin-top:4px;">
+              아이의 전과목 학습 현황을 한눈에 확인하고, 어려운 심화 문제를 쉬운 해설과 함께 미리 체험하거나 인쇄용 시험지를 바로 출력해 보세요.
+            </p>
+          </div>
+          <button class="btn btn-white" onclick="APP.printWorksheet()">🖨️ 미니 시험지 인쇄 / PDF</button>
+        </div>
+      </div>
+
+      <!-- AI 진단 리포트 + 과목별 그래프 -->
+      <div class="parent-grid">
+        <div class="card" id="parent-ai-report"></div>
+        <div class="card">
+          <div class="card-title">📊 과목별 성취도 & 난이도 현황</div>
+          <div id="parent-subject-bars"></div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border);" id="parent-diff-summary"></div>
+        </div>
+      </div>
+
+      <!-- 인쇄용 학습지 제작기 -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-title">🖨️ 우리 아이 맞춤 인쇄용 학습지 만들기 (A4 프린트 / PDF 저장)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="print-subject" style="padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+            <option value="all">전과목 종합</option>
+          </select>
+          <select id="print-diff" style="padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+            <option value="all">상·중·하 골고루</option>
+            <option value="easy">🌱 하 (개념 다지기)</option>
+            <option value="medium">🔥 중 (유형 익히기)</option>
+            <option value="hard">🚀 상 (심화 도전)</option>
+          </select>
+          <select id="print-count" style="padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+            <option value="5">5문제 (3분 테스트)</option>
+            <option value="10" selected>10문제 (단원 평가)</option>
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="print-include-answers" checked /> 정답·해설·지도팁 포함
+          </label>
+          <button class="btn btn-teal btn-sm" onclick="APP.printWorksheet()">🖨️ 지금 인쇄하기</button>
+        </div>
+      </div>
+
+      <!-- 오답노트 -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div class="card-title" style="margin-bottom:0;">🛠️ 오답노트 (틀린 문제 모아보기)</div>
+          <button class="btn btn-warning btn-sm" onclick="APP.startWrongReview()">🔁 오답 문제 다시 풀기</button>
+        </div>
+        <div id="parent-wrong-list"></div>
+      </div>
+
+      <!-- 학부모 어려운 문제 체험 & 쉬운 해설 미리보기 -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="card-title" style="margin-bottom:2px;">🔎 엄마·아빠 어려운 문제 체험 & 쉬운 해설 열람실</div>
+            <p style="font-size:13px;color:var(--text-muted);">아이가 물어보기 전에 상·중 난이도 문제와 쉬운 단계별 풀이, 지도 팁을 미리 살펴보세요!</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="preview-subject" onchange="APP.renderParentPreview()" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+              <option value="all">전과목</option>
+            </select>
+            <select id="preview-diff" onchange="APP.renderParentPreview()" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+              <option value="hard" selected>🚀 상 (심화 도전)</option>
+              <option value="medium">🔥 중 (유형 익히기)</option>
+              <option value="easy">🌱 하 (개념 다지기)</option>
+              <option value="all">전체 난이도</option>
+            </select>
+          </div>
+        </div>
+        <div id="parent-preview-list"></div>
+      </div>
+
+      <!-- 설정 (아이 이름, Gemini AI 키, 초기화) -->
+      <div class="card">
+        <div class="card-title">⚙️ 학습자 프로필 & AI 튜터 설정</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">아이 별명 (예: 지민이, 민수)</label>
+            <div style="display:flex;gap:8px;">
+              <input id="setting-name" type="text" placeholder="초4 탐험가" style="flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);" />
+              <button class="btn btn-primary btn-sm" onclick="APP.saveSettings()">저장</button>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">
+              🤖 선택형 실시간 Gemini AI API 키 <span style="font-weight:400;color:var(--text-muted);">(없어도 기본 AI 코치 무료 작동)</span>
+            </label>
+            <div style="display:flex;gap:8px;">
+              <input id="setting-apikey" type="password" placeholder="AIza... (브라우저에만 안전하게 저장)" style="flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);" />
+              <button class="btn btn-secondary btn-sm" onclick="APP.saveSettings()">연결</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:12.5px;color:var(--text-muted);">모든 학습 기록은 외부 서버로 전송되지 않고 이 기기 브라우저에 안전하게 보관됩니다.</span>
+          <button class="btn btn-outline btn-sm" style="color:var(--danger);border-color:#FCA5A5;" onclick="APP.resetProgress()">🗑️ 학습 기록 초기화</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 인쇄 전용 시험지 영역 -->
+  <div id="print-sheet"></div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast"></div>
+
+  <!-- 모듈 스크립트 (파일 더블클릭 & Netlify 정적 배포 모두 100% 호환) -->
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/data/math.js"></script>
+  <script src="js/data/korean.js"></script>
+  <script src="js/data/social.js"></script>
+  <script src="js/data/science.js"></script>
+  <script src="js/data/english.js"></script>
+  <script src="js/data/moral.js"></script>
+  <script src="js/mathGenerator.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/aiCoach.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
