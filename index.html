@@ -133,6 +133,11 @@
           <option value="medium">🔥 중 (유형 익히기)</option>
           <option value="hard">🚀 상 (심화 도전)</option>
         </select>
+        <select id="filter-count" onchange="APP.applyQuizFilter()">
+          <option value="5">5문제 세트</option>
+          <option value="10" selected>10문제 세트</option>
+          <option value="20">20문제 집중</option>
+        </select>
         <button class="btn btn-primary btn-sm" onclick="APP.applyQuizFilter(true)">🔀 새 문제 세트 섞기</button>
         <button class="btn btn-secondary btn-sm" onclick="APP.startAIRecommended()">🤖 AI 맞춤 추천</button>
         <button class="btn btn-outline btn-sm" onclick="APP.startInfiniteMath()">♾️ 수학 무한생성</button>
@@ -217,6 +222,8 @@
           <select id="print-count" style="padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
             <option value="5">5문제 (3분 테스트)</option>
             <option value="10" selected>10문제 (단원 평가)</option>
+            <option value="15">15문제 (실전 모의)</option>
+            <option value="20">20문제 (종합 평가)</option>
           </select>
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;cursor:pointer;">
             <input type="checkbox" id="print-include-answers" checked /> 정답·해설·지도팁 포함
@@ -242,10 +249,15 @@
             <p style="font-size:13px;color:var(--text-muted);">아이가 물어보기 전에 상·중 난이도 문제와 쉬운 단계별 풀이, 지도 팁을 미리 살펴보세요!</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <select id="preview-subject" onchange="APP.renderParentPreview()" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+            <select id="preview-subject" onchange="APP.renderParentPreview(true)" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
               <option value="all">전과목</option>
             </select>
-            <select id="preview-diff" onchange="APP.renderParentPreview()" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+            <select id="preview-semester" onchange="APP.renderParentPreview(true)" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
+              <option value="all">1·2학기 전체</option>
+              <option value="1">🌸 1학기</option>
+              <option value="2">🍂 2학기</option>
+            </select>
+            <select id="preview-diff" onchange="APP.renderParentPreview(true)" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;">
               <option value="hard" selected>🚀 상 (심화 도전)</option>
               <option value="medium">🔥 중 (유형 익히기)</option>
               <option value="easy">🌱 하 (개념 다지기)</option>
@@ -294,11 +306,17 @@
   <!-- 모듈 스크립트 (파일 더블클릭 & Netlify 정적 배포 모두 100% 호환) -->
   <script src="js/data/curriculum.js"></script>
   <script src="js/data/math.js"></script>
+  <script src="js/data/math_more.js"></script>
   <script src="js/data/korean.js"></script>
+  <script src="js/data/korean_more.js"></script>
   <script src="js/data/social.js"></script>
+  <script src="js/data/social_more.js"></script>
   <script src="js/data/science.js"></script>
+  <script src="js/data/science_more.js"></script>
   <script src="js/data/english.js"></script>
+  <script src="js/data/english_more.js"></script>
   <script src="js/data/moral.js"></script>
+  <script src="js/data/moral_more.js"></script>
   <script src="js/mathGenerator.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/sound.js"></script>

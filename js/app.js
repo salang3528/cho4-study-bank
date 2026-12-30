@@ -20,6 +20,7 @@ window.APP = (function () {
   let quizStartMs = 0;
   let quizIsReview = false;
   let quizModeTitle = "";
+  let parentPreviewLimit = 12;
 
   // Boss state
   let bossSubject = null;
@@ -274,6 +275,7 @@ window.APP = (function () {
     const subj = document.getElementById("filter-subject").value;
     const sem = document.getElementById("filter-semester").value;
     const diff = document.getElementById("filter-difficulty").value;
+    const count = parseInt(document.getElementById("filter-count")?.value || "10", 10);
 
     let list = window.CHO4_QUESTIONS.filter((q) => {
       if (subj !== "all" && q.subject !== subj) return false;
@@ -287,13 +289,15 @@ window.APP = (function () {
       list = window.CHO4_QUESTIONS.filter((q) => subj === "all" || q.subject === subj);
     }
 
-    quizQueue = (reshuffle ? shuffle(list) : list).slice(0, 10);
+    quizQueue = (reshuffle ? shuffle(list) : list).slice(0, count);
     quizIndex = 0;
     quizScore = 0;
     quizCombo = 0;
     quizIsReview = false;
     quizModeTitle = "";
-    document.getElementById("quiz-mode-banner").style.display = "none";
+    const banner = document.getElementById("quiz-mode-banner");
+    banner.style.display = "block";
+    banner.textContent = `📚 현재 조건 일치 문항 총 ${list.length}문제 중 ${quizQueue.length}문제를 뽑았습니다 (전체 문제은행 ${window.CHO4_QUESTIONS.length}문제 수록)`;
     renderQuizQuestion();
   }
 
@@ -757,12 +761,15 @@ window.APP = (function () {
     renderParentPreview();
   }
 
-  function renderParentPreview() {
+  function renderParentPreview(resetLimit = false) {
+    if (resetLimit) parentPreviewLimit = 12;
     const subj = document.getElementById("preview-subject").value;
+    const sem = document.getElementById("preview-semester")?.value || "all";
     const diff = document.getElementById("preview-diff").value;
 
     const list = window.CHO4_QUESTIONS.filter((q) => {
       if (subj !== "all" && q.subject !== subj) return false;
+      if (sem !== "all" && String(q.semester) !== sem) return false;
       if (diff !== "all" && q.difficulty !== diff) return false;
       return true;
     });
@@ -773,7 +780,8 @@ window.APP = (function () {
       return;
     }
 
-    el.innerHTML = list.slice(0, 12).map((q) => {
+    const shown = list.slice(0, parentPreviewLimit);
+    el.innerHTML = `<div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;font-weight:700;">총 ${list.length}문제 중 ${shown.length}문제 표시 중</div>` + shown.map((q) => {
       const s = subjectOf(q.subject);
       const dm = diffOf(q.difficulty);
       return `
@@ -804,7 +812,16 @@ window.APP = (function () {
           </details>
         </div>
       `;
-    }).join("");
+    }).join("") + (shown.length < list.length ? `
+      <div style="text-align:center;margin-top:14px;">
+        <button class="btn btn-secondary" onclick="APP.loadMoreParentPreview()">📂 문제 더 보기 (${list.length - shown.length}문제 남음)</button>
+      </div>
+    ` : "");
+  }
+
+  function loadMoreParentPreview() {
+    parentPreviewLimit += 15;
+    renderParentPreview(false);
   }
 
   // ===== Printable A4 Worksheet =====
@@ -926,6 +943,7 @@ window.APP = (function () {
     nextBossTurn,
     exitBoss,
     renderParentPreview,
+    loadMoreParentPreview,
     printWorksheet,
     saveSettings,
     resetProgress
